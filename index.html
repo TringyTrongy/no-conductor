@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No conductor: a forest of fireflies falls into step</title>
+<meta name="description" content="Each firefly has its own clock and sees only the flashes near it. Nobody leads. Watch the whole forest fall into step, then break it with a lamp.">
+<meta name="theme-color" content="#17262a">
+<meta property="og:title" content="No conductor: a forest of fireflies falls into step">
+<meta property="og:description" content="Each firefly has its own clock and sees only the flashes near it. Nobody leads.">
+<meta property="og:image" content="https://tringytrongy.github.io/no-conductor/media/card.png">
+<meta property="og:url" content="https://tringytrongy.github.io/no-conductor/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/palanquin-dark-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="stage">
+    <div class="view" id="view">
+      <canvas id="night" role="img" aria-label="A misty forest at dusk. Fireflies on the leaves light it up as they flash."></canvas>
+      <div class="say">
+        <h1>No conductor</h1>
+        <p id="lead">Each firefly has its own clock and sees only the flashes near it. Nobody leads. Give it a minute.</p>
+        <p class="state" id="state" aria-hidden="true"></p>
+      </div>
+    </div>
+    <div class="desk">
+      <canvas id="strip" role="img" aria-label="How many flashed at each moment of the last ten seconds"></canvas>
+      <div class="row">
+        <button class="go" id="run">Pause</button>
+        <button id="scatter">Scatter</button>
+        <button id="sound" aria-pressed="false">Sound</button>
+        <button id="lamp" aria-pressed="false">Lamp</button>
+        <label>How far each one sees <input type="range" id="sees" min="0" max="25" step="2.5" value="10"></label>
+      </div>
+    </div>
+    <p class="sr" id="heard" role="status"></p>
+  </section>
+  <section class="tell">
+    <h2>What to try</h2>
+    <div class="cols">
+      <p><b>Wait.</b> The strip under the forest counts the flashes. At first it is flat, because someone is always flashing. Then it grows teeth.</p>
+      <p><b>Flash back.</b> Tap the forest. Everyone near your tap sees one big flash and leans towards it.</p>
+      <p><b>Switch on the lamp.</b> The ones in its glow cannot see each other any more, so they drift apart. Tap to move it.</p>
+      <p><b>Shorten their sight.</b> Too short, and no news gets across the forest. You get patches that agree with themselves and nobody else.</p>
+    </div>
+  </section>
+  <section class="tell">
+    <h2>Why it works</h2>
+    <div class="cols">
+      <p>Every firefly here has a clock that fills up in about 1.6 seconds. When it is full, the firefly flashes and starts again. When it sees flashes nearby, its clock jumps forward a little. That is the only rule.</p>
+      <p>The jump is bigger for those who were nearly ready. So a flash pulls its neighbours along, they pull theirs, and small groups swallow each other until there is one left.</p>
+      <p>Fireflies do this together in the forests of the Anamalai Tiger Reserve in Tamil Nadu, for a few days around May. People who have stood there describe wave after wave going through the dark, with each one copying its nearest neighbours.</p>
+      <p>Mathematicians have shown that flashers like these always end up in step, under certain conditions, if they are all the same and all see each other. Mine are not the same and mostly cannot see each other, so that proof does not cover this page. I ran it and measured.</p>
+    </div>
+  </section>
+  <section class="tell last">
+    <h2>What I made up</h2>
+    <div class="cols">
+      <p>The rates, the size of the jump and how far they see are my choices, picked so that you can watch it happen in under a minute. They are not measurements of any real species.</p>
+      <p>The Anamalai fireflies give a few quick bursts and then pause for several seconds. Mine flash once and wait. There are a few thousand here, and millions there.</p>
+      <p>Being blinded by a lamp is my simple version of a real worry. People who film these fireflies warn that they need the dark.</p>
+      <p>Where I read about it: <a href="https://roundglasssustain.com/photo-stories/fireflies-india">Roundglass Sustain on the Anamalai fireflies</a>, <a href="https://www.thisiscolossal.com/2022/05/sriram-murali-synchronous-fireflies/">Colossal on Sriram Murali’s film</a>, and <a href="https://arxiv.org/abs/1501.04115">a paper on how such groups grow</a>.</p>
+    </div>
+    <p class="end">Made by <a href="https://github.com/TringyTrongy">Viswes</a>. <a href="https://github.com/TringyTrongy/no-conductor">Code and tests on GitHub</a>.</p>
+  </section>
+</main>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
