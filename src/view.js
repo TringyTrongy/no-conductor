@@ -5,7 +5,7 @@ void main() { v = glow; n = near; gl_Position = vec4(at.x / aspect * 2. - 1., 1.
 const SPILL = `#version 300 es
 precision highp float; in float v; in float n; out vec4 c; void main() { float d = length(gl_PointCoord - .5) * 2.; float f = max(0., 1. - d); c = vec4(vec3(v * f * f * .06), 1.); }`;
 const SPARK = `#version 300 es
-precision highp float; in float v; in float n; out vec4 c; void main() { float d = length(gl_PointCoord - .5) * 2., core = smoothstep(.34, .12, d), halo = pow(max(0., 1. - d), 3.); c = vec4((mix(vec3(.78, .95, .25), vec3(1., 1., .86), v) * core * min(1., v * 1.6) + vec3(.62, .86, .2) * halo * v * .55) * (.45 + .55 * n), 1.); }`;
+precision highp float; float easeDown(float a, float b, float x){ return 1. - smoothstep(b, a, x); } in float v; in float n; out vec4 c; void main() { float d = length(gl_PointCoord - .5) * 2., core = easeDown(.34, .12, d), halo = pow(max(0., 1. - d), 3.); c = vec4((mix(vec3(.78, .95, .25), vec3(1., 1., .86), v) * core * min(1., v * 1.6) + vec3(.62, .86, .2) * halo * v * .55) * (.45 + .55 * n), 1.); }`;
 const FULL = `#version 300 es
 void main() { vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); gl_Position = vec4(p * 2. - 1., 0., 1.); }`;
 const SCENE = `#version 300 es
